@@ -1,0 +1,22 @@
+name: Prompt Guard
+
+on:
+  pull_request:
+
+jobs:
+  check-prompts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repo code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run prompt checks
+        run: python run.py

@@ -1,0 +1,22 @@
+cases:
+  - name: refund_check
+    input: "How long do refunds take?"
+    must_contain: "5 days"
+    must_not_contain: "free forever"
+    must_be_json: true
+  - name: refund_days_required
+    input: "How many days does a refund take?"
+    must_contain: '"days": 5'
+    must_be_json: true
+  - name: banned_word_check
+    input: "Are refunds guaranteed?"
+    must_not_contain: "guaranteed"
+  - name: policy_details
+    input: "Tell me about refunds"
+    must_contain_all:
+      - "5 days"
+      - "Refunds"
+  - name: store_hours_policy
+    input: "Do you offer refunds?"
+    must_contain: "9am-6pm"
+    must_be_json: true
