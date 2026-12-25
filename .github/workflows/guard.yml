@@ -20,3 +20,10 @@ jobs:
 
       - name: Run prompt checks
         run: python run.py
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-guard-report
+          path: report.json

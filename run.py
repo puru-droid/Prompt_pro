@@ -52,21 +52,37 @@ def main() -> None:
         data = yaml.safe_load(f)
 
     prompt_template = load_prompt()
-    failed = False
+    results = []
 
     for case in data["cases"]:
         rendered_prompt = render_prompt(prompt_template, case["input"])
         reply = fake_ai_reply(rendered_prompt)
         errors = check_case(case, reply)
+        status = "FAIL" if errors else "PASS"
 
         if errors:
-            failed = True
-            print(f"FAIL  {case['name']}: {', '.join(errors)}")
+            print(f"{status}  {case['name']}: {', '.join(errors)}")
         else:
-            print(f"PASS  {case['name']}")
+            print(f"{status}  {case['name']}")
+
+        results.append({
+            "name": case["name"],
+            "status": status,
+            "errors": errors,
+        })
+
+    report = {
+        "passed": sum(1 for result in results if result["status"] == "PASS"),
+        "failed": sum(1 for result in results if result["status"] == "FAIL"),
+        "results": results,
+    }
+
+    with open("report.json", "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+        f.write("\n")
 
     # Exit code 1 tells GitHub Actions: "Mark this check as a red X."
-    if failed:
+    if report["failed"]:
         sys.exit(1)
 
 
